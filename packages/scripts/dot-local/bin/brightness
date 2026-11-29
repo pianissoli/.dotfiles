@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# brightness up|down|get|popup
+# Ajusta o brilho com brightnessctl, mostra OSD no dunst e atualiza a barra.
+STEP=5
+MIN=1   # nunca deixa a tela apagar por completo
+
+get()     { brightnessctl -m | cut -d, -f4 | tr -d '%'; }
+refresh() { pkill -USR1 -x py3status 2>/dev/null; }
+notify() {
+    local b; b=$(get)
+    notify-send -a brightness -u low -i display-brightness-symbolic \
+        -h string:x-dunst-stack-tag:brightness -h int:value:"$b" "Brilho" "$b%"
+}
+
+popup() {
+    pkill -f 'yad --title=Brilho' && exit 0
+    yad --title=Brilho --class=YadPopup --mouse --undecorated --on-top \
+        --close-on-unfocus --skip-taskbar --width=260 \
+        --scale --min-value=$MIN --max-value=100 --step=1 --value="$(get)" \
+        --print-partial --button="OK:0" |
+    while read -r v; do
+        brightnessctl -q set "${v%.*}%"; refresh
+    done
+    refresh
+}
+
+case $1 in
+    up)    brightnessctl -q set +${STEP}%; notify ;;
+    down)  (( $(get) - STEP < MIN )) && brightnessctl -q set ${MIN}% || brightnessctl -q set ${STEP}%-; notify ;;
+    get)   get; exit ;;
+    popup) popup ;;
+    *)     echo "uso: brightness up|down|get|popup" >&2; exit 1 ;;
+esac
+refresh

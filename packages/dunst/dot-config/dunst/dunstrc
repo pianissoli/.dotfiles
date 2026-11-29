@@ -5,6 +5,13 @@
     frame_width = 2
     frame_color = "#89b4fa"
     corner_radius = 4
+    icon_theme = Adwaita
+    enable_recursive_icon_lookup = true
+    max_icon_size = 32
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 0
+    highlight = "#89b4fa"
 [urgency_low]
     background = "#1e1e2e"
     foreground = "#cdd6f4"

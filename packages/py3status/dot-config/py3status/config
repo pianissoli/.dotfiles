@@ -1,0 +1,84 @@
+# ~/.config/py3status/config — sintaxe do i3status + extensões do py3status
+# Docs: https://py3status.readthedocs.io
+
+general {
+    colors = true
+    color_good = "#a6e3a1"
+    color_degraded = "#f9e2af"
+    color_bad = "#f38ba8"
+    interval = 5
+}
+
+py3status {
+    nagbar_font = "pango:JetBrainsMono Nerd Font 10"
+}
+
+order += "wireless _first_"
+order += "ethernet _first_"
+order += "disk /"
+order += "memory"
+order += "cpu_usage"
+order += "volume_status"
+order += "screen_brightness"
+order += "battery all"
+order += "tztime local"
+
+wireless _first_ {
+    format_up = "󰖩 %essid %quality"
+    format_down = "󰖪"
+    on_click 1 = "exec nm-connection-editor"
+}
+
+ethernet _first_ {
+    format_up = "󰈀 %ip"
+    format_down = ""
+}
+
+disk "/" {
+    format = "󰋊 %avail"
+}
+
+memory {
+    format = "󰍛 %used"
+    threshold_degraded = "1G"
+}
+
+cpu_usage {
+    format = "󰻠 %usage"
+}
+
+# Clique esquerdo: popup | direito: mudo | roda: +/- 5%
+volume_status {
+    command = "pactl"
+    format = "󰕾 {percentage}%"
+    format_muted = "󰝟 mudo"
+    button_mute = 3
+    button_up = 4
+    button_down = 5
+    max_volume = 150
+    thresholds = [(0, "good"), (101, "degraded")]
+    on_click 1 = "exec volume popup"
+}
+
+# Clique esquerdo: popup | roda: +/- 5%  (módulo próprio em modules/)
+screen_brightness {
+    format = "󰃠 {level}%"
+    on_click 1 = "exec brightness popup"
+}
+
+battery all {
+    format = "%status %percentage %remaining"
+    format_down = ""
+    status_chr = "󰂄"
+    status_bat = "󰁹"
+    status_full = "󰁹"
+    status_unk = "󰁹"
+    low_threshold = 15
+    threshold_type = percentage
+    integer_battery_capacity = true
+    last_full_capacity = true
+}
+
+tztime local {
+    format = "󰥔 %d/%m %H:%M"
+}

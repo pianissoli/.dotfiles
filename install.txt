@@ -2,6 +2,8 @@ base
 base-devel
 linux
 linux-firmware
+sof-firmware
+alsa-utils
 networkmanager
 network-manager-applet
 openssh
@@ -26,6 +28,8 @@ vulkan-intel
 intel-media-driver
 i3-wm
 i3status
+py3status
+yad
 i3lock
 xss-lock
 rofi
