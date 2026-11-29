@@ -30,6 +30,7 @@ i3status
 py3status
 yad
 i3lock
+xidlehook
 xss-lock
 rofi
 dex

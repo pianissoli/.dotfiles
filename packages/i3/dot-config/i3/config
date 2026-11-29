@@ -7,7 +7,11 @@ font pango:JetBrainsMono Nerd Font 10
 
 # ---------- Autostart ----------
 exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 1e1e2e
+# Bloqueio ao suspender
+exec --no-startup-id xss-lock --transfer-sleep-lock -- lock --nofork
+# Inatividade: aviso aos 4:45, bloqueio aos 5:00, tela desliga aos 6:00
+# (não conta com janela em tela cheia ou áudio tocando)
+exec --no-startup-id xidlehook --not-when-fullscreen --not-when-audio --detect-sleep --timer 285 'notify-send -u normal -i system-lock-screen-symbolic -h string:x-dunst-stack-tag:idle "Bloqueando em 15 segundos"' 'dunstctl close' --timer 15 'lock' '' --timer 60 'xset dpms force off' ''
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id picom
@@ -119,11 +123,11 @@ bindsym Shift+Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipb
 # ---------- Sessão ----------
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-bindsym $mod+Escape exec --no-startup-id i3lock -c 1e1e2e
+bindsym $mod+Escape exec --no-startup-id lock
 
 set $mode_system Sistema: (l) bloquear, (e) sair, (s) suspender, (r) reiniciar, (Shift+s) desligar
 mode "$mode_system" {
-    bindsym l exec --no-startup-id i3lock -c 1e1e2e, mode "default"
+    bindsym l exec --no-startup-id lock, mode "default"
     bindsym e exec --no-startup-id i3-msg exit, mode "default"
     bindsym s exec --no-startup-id systemctl suspend, mode "default"
     bindsym r exec --no-startup-id systemctl reboot, mode "default"

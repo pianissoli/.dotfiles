@@ -9,6 +9,8 @@ fi
 
 setxkbmap -layout br -variant abnt2
 xset r rate 300 40   # repetição de tecla: atraso 300ms, 40/s
+xset s off           # sem protetor de tela do X: o xidlehook cuida da inatividade
+xset dpms 0 0 0      # DPMS ativo, mas sem timeouts próprios
 
 # Tema escuro para apps que consultam o portal (Chromium, GTK4/libadwaita)
 gsettings set org.gnome.desktop.interface color-scheme prefer-dark

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Bloqueia a tela com i3lock usando o wallpaper (se for PNG), senão cor sólida.
+# Argumentos extras são repassados ao i3lock (ex.: --nofork para o xss-lock).
+WALL="$HOME/.config/wallpaper"
+if file -bL --mime-type "$WALL" 2>/dev/null | grep -qx image/png; then
+    exec i3lock -i "$WALL" -c 1e1e2e "$@"
+else
+    exec i3lock -c 1e1e2e "$@"
+fi
