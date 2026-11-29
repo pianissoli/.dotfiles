@@ -4,26 +4,26 @@ Arch Linux + i3 (startx no TTY1), py3status, rofi, picom, dunst, alacritty.
 
 ## Setup em uma máquina nova
 
-1. Instalar o yay (AUR helper):
+```sh
+sudo pacman -S --needed git
+git clone https://github.com/pianissoli/.dotfiles.git ~/.dotfiles
+cd ~/.dotfiles && ./setup.sh
+```
 
-   ```sh
-   sudo pacman -S --needed git base-devel
-   git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
-   cd /tmp/yay-bin && makepkg -si
-   ```
+O `setup.sh` roda como seu usuário (pede sudo quando precisa) e pode ser
+repetido sem efeito colateral. Etapas, na ordem:
 
-2. Instalar os pacotes:
+| Etapa      | O que faz                                                        |
+|------------|------------------------------------------------------------------|
+| `locale`   | Gera `en_US.UTF-8` e `pt_BR.UTF-8`                               |
+| `yay`      | Instala o yay (AUR helper) se não existir                        |
+| `packages` | Instala tudo de `install.txt` via yay                            |
+| `services` | Habilita NetworkManager, bluetooth e docker                      |
+| `groups`   | Adiciona o usuário ao grupo `docker`                             |
+| `flatpak`  | Adiciona o repositório Flathub                                   |
+| `stow`     | Cria os links na home; arquivos em conflito vão para `~/.dotfiles-backup/` |
 
-   ```sh
-   yay -S --needed - < install.txt
-   ```
+Para rodar só algumas: `./setup.sh stow` ou `./setup.sh services groups`.
+Lista: `./setup.sh --list`.
 
-3. Criar os links na home (mova antes qualquer arquivo que conflite):
-
-   ```sh
-   cd packages/ && stow * --dotfiles -t ~
-   ```
-
-4. Segredos e ajustes locais vão em `~/.bashrc.local` (fora do git).
-
-TODO: add fzf script for choosing what to stow
+Segredos e ajustes locais vão em `~/.bashrc.local` (fora do git).
