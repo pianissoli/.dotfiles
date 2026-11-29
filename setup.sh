@@ -97,7 +97,8 @@ step_yay() {
 step_packages() {
     log "Packages from install.txt"
     # gvim replaces vim: remove it first so the conflict does not block
-    if pacman -Qq vim >/dev/null 2>&1 && grep -qx gvim "$DOTFILES/install.txt"; then
+    # exact name: `pacman -Qq vim` also matches gvim, which provides vim
+    if [[ $(pacman -Qq vim 2>/dev/null) == vim ]] && grep -qx gvim "$DOTFILES/install.txt"; then
         sudo pacman -Rdd --noconfirm vim
     fi
     # strip comments and blank lines so yay only sees package names
