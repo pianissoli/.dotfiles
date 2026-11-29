@@ -5,3 +5,10 @@ size = 10.5
 [colors.primary]
 background = "#1e1e2e"
 foreground = "#cdd6f4"
+
+# Ctrl+Enter e Shift+Enter enviam Esc+Enter (quebra de linha no Claude Code e afins)
+[keyboard]
+bindings = [
+  { key = "Return", mods = "Control", chars = "\u001b\r" },
+  { key = "Return", mods = "Shift",   chars = "\u001b\r" },
+]
