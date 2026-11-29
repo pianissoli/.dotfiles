@@ -1,0 +1,11 @@
+#
+# ~/.bash_profile
+#
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+
+# Inicia o i3 automaticamente ao logar no TTY1
+# (só em shell interativo, direto no /dev/tty1, e fora do Claude Code)
+if [[ $- == *i* && -z $DISPLAY && -z $CLAUDECODE && "$(tty)" == /dev/tty1 ]]; then
+  exec startx
+fi
