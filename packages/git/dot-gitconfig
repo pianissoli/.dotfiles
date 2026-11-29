@@ -13,3 +13,19 @@
 	editor = vim
 	autocrlf = input
 
+[pull]
+	rebase = true          # pull refaz seus commits locais por cima do remoto (sem merge commits)
+[rebase]
+	autoStash = true       # guarda/restaura alterações não commitadas no rebase
+[push]
+	autoSetupRemote = true # primeiro push de uma branch nova já cria o upstream
+[fetch]
+	prune = true           # remove referências de branches apagadas no remoto
+[merge]
+	conflictstyle = zdiff3 # mostra o trecho original nos conflitos
+[diff]
+	colorMoved = default   # destaca linhas movidas, não só adicionadas/removidas
+[rerere]
+	enabled = true         # lembra como você resolveu um conflito e reaplica
+[branch]
+	sort = -committerdate  # git branch lista as mais recentes primeiro

@@ -18,6 +18,10 @@ exec --no-startup-id picom
 exec --no-startup-id dunst
 exec_always --no-startup-id sh -c '[ -f ~/.config/wallpaper ] && feh --no-fehbg --bg-fill ~/.config/wallpaper || xsetroot -solid "#1e1e2e"'
 
+# Apps abertos no login: terminal no 1, Chromium no 2 (via assign)
+exec --no-startup-id i3-msg 'workspace number 1; exec alacritty'
+exec --no-startup-id chromium
+
 # ---------- Aparência ----------
 default_border pixel 2
 default_floating_border pixel 2
@@ -153,6 +157,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # ---------- Regras de janelas ----------
+assign [class="(?i)chromium"] number $ws2
 for_window [class="Pavucontrol"] floating enable
 for_window [class="Nm-connection-editor"] floating enable
 for_window [class=".blueman-manager-wrapped"] floating enable

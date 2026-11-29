@@ -1,0 +1,54 @@
+/* Tema do rofi com as cores do i3/dunst/wallpaper (Catppuccin Mocha) */
+* {
+    bg:       #1e1e2e;
+    bg-alt:   #313244;
+    fg:       #cdd6f4;
+    fg-dim:   #6c7086;
+    accent:   #89b4fa;
+    urgent:   #f38ba8;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width:            36%;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    4px;
+    padding:          12px;
+}
+
+mainbox  { spacing: 10px; children: [ inputbar, listview ]; }
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    4px;
+    padding:          8px 10px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+prompt   { text-color: @accent; }
+entry    { placeholder: "Buscar..."; placeholder-color: @fg-dim; cursor: text; }
+
+listview { lines: 8; columns: 1; spacing: 2px; scrollbar: false; fixed-height: true; }
+
+element {
+    padding:       6px 10px;
+    border-radius: 4px;
+    spacing:       10px;
+}
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @fg; }
+element selected.normal  { background-color: @accent; text-color: @bg; }
+element normal.urgent,
+element alternate.urgent { text-color: @urgent; }
+element selected.urgent  { background-color: @urgent; text-color: @bg; }
+element normal.active,
+element alternate.active { text-color: @accent; }
+element selected.active  { background-color: @accent; text-color: @bg; }
+
+element-icon { size: 1.2em; vertical-align: 0.5; }
+element-text { text-color: inherit; vertical-align: 0.5; }

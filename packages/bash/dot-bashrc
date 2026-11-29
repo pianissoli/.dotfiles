@@ -13,5 +13,13 @@ alias grep='grep --color=auto'
 PS1='[\W]\$ '
 export EDITOR=/usr/bin/vim
 
+# Histórico: grande, sem duplicatas, compartilhado entre terminais
+HISTSIZE=50000
+HISTFILESIZE=100000
+HISTCONTROL=ignoreboth:erasedups   # ignora duplicatas e comandos iniciados com espaço
+HISTTIMEFORMAT='%F %T  '
+shopt -s histappend                # acrescenta ao arquivo em vez de sobrescrever
+PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
 # Configurações locais e segredos (fora do git)
 [[ -f ~/.bashrc.local ]] && . ~/.bashrc.local

@@ -28,3 +28,7 @@ Para rodar só algumas: `./setup.sh stow` ou `./setup.sh services groups`.
 Lista: `./setup.sh --list`.
 
 Segredos e ajustes locais vão em `~/.bashrc.local` (fora do git).
+
+## TODO
+
+- vim: escolher e configurar um colorscheme que combine com o tema (Catppuccin Mocha)

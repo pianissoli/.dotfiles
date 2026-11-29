@@ -4,4 +4,4 @@ configuration {
     font: "JetBrainsMono Nerd Font 11";
     display-drun: "Apps";
 }
-@theme "Arc-Dark"
+@theme "~/.config/rofi/theme.rasi"
