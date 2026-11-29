@@ -18,7 +18,7 @@ order += "ethernet _first_"
 order += "disk /"
 order += "memory"
 order += "cpu_usage"
-order += "volume_status"
+order += "audio_volume"
 order += "screen_brightness"
 order += "battery all"
 order += "tztime local"
@@ -47,23 +47,15 @@ cpu_usage {
     format = "󰻠 %usage"
 }
 
-# Clique esquerdo: popup | direito: mudo | roda: +/- 5%
-volume_status {
-    command = "pactl"
+# Clique esquerdo: popup | direito: mudo | roda: +/- 5%  (módulo em modules/)
+audio_volume {
     format = "󰕾 {percentage}%"
     format_muted = "󰝟 mudo"
-    button_mute = 3
-    button_up = 4
-    button_down = 5
-    max_volume = 150
-    thresholds = [(0, "good"), (101, "degraded")]
-    on_click 1 = "exec volume popup"
 }
 
-# Clique esquerdo: popup | roda: +/- 5%  (módulo próprio em modules/)
+# Clique esquerdo: popup | roda: +/- 5%  (módulo em modules/)
 screen_brightness {
     format = "󰃠 {level}%"
-    on_click 1 = "exec brightness popup"
 }
 
 battery all {

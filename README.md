@@ -32,3 +32,4 @@ Segredos e ajustes locais vão em `~/.bashrc.local` (fora do git).
 ## TODO
 
 - vim: escolher e configurar um colorscheme que combine com o tema (Catppuccin Mocha)
+- Claude Code: gerar token novo (`claude setup-token`), guardar no keyring (`secret-tool store --label="Claude Code OAuth token" service claude-code key oauth_token`) e revogar o antigo; limpar cópias em `~/.bash_history` e `~/.viminfo`

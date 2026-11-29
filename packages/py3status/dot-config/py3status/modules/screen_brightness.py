@@ -10,10 +10,11 @@ Configuration parameters:
 Format placeholders:
     {level} brilho em porcentagem
 
-Clique: roda para cima/baixo ajusta o brilho; outros cliques ficam livres
-para o 'on_click' da config (ex.: abrir popup).
+Cliques: esquerdo abre o popup, roda ajusta o brilho. Tratados aqui (e não
+no on_click da config) para não dependerem do estado de erro do módulo.
 """
 
+import subprocess
 from pathlib import Path
 
 
@@ -40,8 +41,12 @@ class Py3status:
         }
 
     def on_click(self, event):
-        button = event["button"]
-        if button == 4:
-            self.py3.command_run([self.step_command, "up"])
-        elif button == 5:
-            self.py3.command_run([self.step_command, "down"])
+        action = {1: "popup", 4: "up", 5: "down"}.get(event["button"])
+        if action:
+            # desanexado: o popup fica aberto sem travar a barra
+            subprocess.Popen(
+                [self.step_command, action],
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
