@@ -17,7 +17,6 @@ fzf
 ripgrep
 ntfs-3g
 nmap
-net-tools
 docker
 flatpak
 xorg
@@ -56,3 +55,4 @@ alacritty
 tmux
 gvim
 chromium
+yay-bin
