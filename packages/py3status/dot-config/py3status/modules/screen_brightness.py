@@ -1,17 +1,17 @@
 """
-Brilho da tela lido de /sys/class/backlight, sem dependências.
+Screen brightness read from /sys/class/backlight, no dependencies.
 
 Configuration parameters:
-    cache_timeout: intervalo de atualização em segundos (default 10)
-    format: formato de saída (default '☼ {level}%')
-    step_command: comando base para a roda do mouse; recebe 'up' ou 'down'
+    cache_timeout: refresh interval in seconds (default 10)
+    format: output format (default '☼ {level}%')
+    step_command: base command for the mouse wheel; receives 'up' or 'down'
         (default 'brightness')
 
 Format placeholders:
-    {level} brilho em porcentagem
+    {level} brightness in percent
 
-Cliques: esquerdo abre o popup, roda ajusta o brilho. Tratados aqui (e não
-no on_click da config) para não dependerem do estado de erro do módulo.
+Clicks: left opens the popup, wheel adjusts brightness. Handled here (not
+in the config on_click) so they do not depend on the module error state.
 """
 
 import subprocess
@@ -43,7 +43,7 @@ class Py3status:
     def on_click(self, event):
         action = {1: "popup", 4: "up", 5: "down"}.get(event["button"])
         if action:
-            # desanexado: o popup fica aberto sem travar a barra
+            # detached: the popup stays open without blocking the bar
             subprocess.Popen(
                 [self.step_command, action],
                 start_new_session=True,

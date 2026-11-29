@@ -14,18 +14,18 @@
 	autocrlf = input
 
 [pull]
-	rebase = true          # pull refaz seus commits locais por cima do remoto (sem merge commits)
+	rebase = true          # pull replays your local commits on top of the remote (no merge commits)
 [rebase]
-	autoStash = true       # guarda/restaura alterações não commitadas no rebase
+	autoStash = true       # stash/restore uncommitted changes during rebase
 [push]
-	autoSetupRemote = true # primeiro push de uma branch nova já cria o upstream
+	autoSetupRemote = true # first push of a new branch creates the upstream
 [fetch]
-	prune = true           # remove referências de branches apagadas no remoto
+	prune = true           # remove references to branches deleted on the remote
 [merge]
-	conflictstyle = zdiff3 # mostra o trecho original nos conflitos
+	conflictstyle = zdiff3 # show the original chunk in conflicts
 [diff]
-	colorMoved = default   # destaca linhas movidas, não só adicionadas/removidas
+	colorMoved = default   # highlight moved lines, not just added/removed
 [rerere]
-	enabled = true         # lembra como você resolveu um conflito e reaplica
+	enabled = true         # remember how you resolved a conflict and reapply it
 [branch]
-	sort = -committerdate  # git branch lista as mais recentes primeiro
+	sort = -committerdate  # git branch lists the most recent first

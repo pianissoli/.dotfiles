@@ -1,4 +1,4 @@
-/* Tema do rofi com as cores do i3/dunst/wallpaper (Catppuccin Mocha) */
+/* rofi theme with the i3/dunst/wallpaper colors (Catppuccin Mocha) */
 * {
     bg:       #1e1e2e;
     bg-alt:   #313244;
@@ -31,7 +31,7 @@ inputbar {
     children:         [ prompt, entry ];
 }
 prompt   { text-color: @accent; }
-entry    { placeholder: "Buscar..."; placeholder-color: @fg-dim; cursor: text; }
+entry    { placeholder: "Search..."; placeholder-color: @fg-dim; cursor: text; }
 
 listview { lines: 8; columns: 1; spacing: 2px; scrollbar: false; fixed-height: true; }
 

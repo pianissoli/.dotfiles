@@ -1,4 +1,4 @@
-# ~/.config/i3/config — veja https://i3wm.org/docs/userguide.html
+# ~/.config/i3/config — see https://i3wm.org/docs/userguide.html
 
 set $mod Mod4
 set $term alacritty
@@ -7,22 +7,22 @@ font pango:JetBrainsMono Nerd Font 10
 
 # ---------- Autostart ----------
 exec --no-startup-id dex --autostart --environment i3
-# Bloqueio ao suspender
+# Lock on suspend
 exec --no-startup-id xss-lock --transfer-sleep-lock -- lock --nofork
-# Inatividade: aviso aos 4:45, bloqueio aos 5:00, tela desliga aos 6:00
-# (não conta com janela em tela cheia ou áudio tocando)
-exec --no-startup-id xidlehook --not-when-fullscreen --not-when-audio --detect-sleep --timer 285 'notify-send -u normal -i system-lock-screen-symbolic -h string:x-dunst-stack-tag:idle "Bloqueando em 15 segundos"' 'dunstctl close' --timer 15 'lock' '' --timer 60 'xset dpms force off' ''
+# Inactivity: warning at 4:45, lock at 5:00, screen off at 6:00
+# (ignored while a window is fullscreen or audio is playing)
+exec --no-startup-id xidlehook --not-when-fullscreen --not-when-audio --detect-sleep --timer 285 'notify-send -u normal -i system-lock-screen-symbolic -h string:x-dunst-stack-tag:idle "Locking in 15 seconds"' 'dunstctl close' --timer 15 'lock' '' --timer 60 'xset dpms force off' ''
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id picom
 exec --no-startup-id dunst
 exec_always --no-startup-id sh -c '[ -f ~/.config/wallpaper ] && feh --no-fehbg --bg-fill ~/.config/wallpaper || xsetroot -solid "#1e1e2e"'
 
-# Apps abertos no login: terminal no 1, Chromium no 2 (via assign)
+# Apps opened at login: terminal on 1, Chromium on 2 (via assign)
 exec --no-startup-id i3-msg 'workspace number 1; exec alacritty'
 exec --no-startup-id chromium
 
-# ---------- Aparência ----------
+# ---------- Appearance ----------
 default_border pixel 2
 default_floating_border pixel 2
 hide_edge_borders smart
@@ -30,13 +30,13 @@ gaps inner 6
 gaps outer 2
 smart_gaps on
 
-# classe                 borda   fundo   texto   indicador borda_filha
+# class                  border  backgr. text    indicator child_border
 client.focused          #89b4fa #89b4fa #1e1e2e #f5c2e7   #89b4fa
 client.focused_inactive #45475a #45475a #cdd6f4 #45475a   #45475a
 client.unfocused        #313244 #313244 #a6adc8 #313244   #313244
 client.urgent           #f38ba8 #f38ba8 #1e1e2e #f38ba8   #f38ba8
 
-# ---------- Básico ----------
+# ---------- Basics ----------
 floating_modifier $mod
 tiling_drag modifier titlebar
 focus_follows_mouse no
@@ -47,7 +47,7 @@ bindsym $mod+d exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec --no-startup-id rofi -show window
 bindsym $mod+Shift+d exec --no-startup-id rofi -show run
 
-# Foco (vim + setas)
+# Focus (vim + arrows)
 bindsym $mod+h focus left
 bindsym $mod+j focus down
 bindsym $mod+k focus up
@@ -57,7 +57,7 @@ bindsym $mod+Down focus down
 bindsym $mod+Up focus up
 bindsym $mod+Right focus right
 
-# Mover janelas
+# Move windows
 bindsym $mod+Shift+h move left
 bindsym $mod+Shift+j move down
 bindsym $mod+Shift+k move up
@@ -67,7 +67,7 @@ bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
-# Divisão / layout
+# Split / layout
 bindsym $mod+b split h
 bindsym $mod+v split v
 bindsym $mod+f fullscreen toggle
@@ -112,7 +112,7 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
-# ---------- Mídia / hardware ----------
+# ---------- Media / hardware ----------
 bindsym XF86AudioRaiseVolume exec --no-startup-id volume up
 bindsym XF86AudioLowerVolume exec --no-startup-id volume down
 bindsym XF86AudioMute exec --no-startup-id volume mute
@@ -121,15 +121,15 @@ bindsym XF86MonBrightnessUp exec --no-startup-id brightness up
 bindsym XF86MonBrightnessDown exec --no-startup-id brightness down
 
 # Screenshots
-bindsym Print exec --no-startup-id sh -c 'maim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && notify-send "Screenshot salvo"'
-bindsym Shift+Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipboard -t image/png && notify-send "Seleção copiada"'
+bindsym Print exec --no-startup-id sh -c 'maim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && notify-send "Screenshot saved"'
+bindsym Shift+Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipboard -t image/png && notify-send "Selection copied"'
 
-# ---------- Sessão ----------
+# ---------- Session ----------
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
 bindsym $mod+Escape exec --no-startup-id lock
 
-set $mode_system Sistema: (l) bloquear, (e) sair, (s) suspender, (r) reiniciar, (Shift+s) desligar
+set $mode_system System: (l) lock, (e) exit, (s) suspend, (r) reboot, (Shift+s) shutdown
 mode "$mode_system" {
     bindsym l exec --no-startup-id lock, mode "default"
     bindsym e exec --no-startup-id i3-msg exit, mode "default"
@@ -141,7 +141,7 @@ mode "$mode_system" {
 }
 bindsym $mod+Shift+e mode "$mode_system"
 
-# Redimensionar
+# Resize
 mode "resize" {
     bindsym h resize shrink width 10 px or 10 ppt
     bindsym j resize grow height 10 px or 10 ppt
@@ -156,7 +156,7 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-# ---------- Regras de janelas ----------
+# ---------- Window rules ----------
 assign [class="(?i)chromium"] number $ws2
 for_window [class="Pavucontrol"] floating enable
 for_window [class="Nm-connection-editor"] floating enable
@@ -166,7 +166,7 @@ for_window [class="YadPopup"] floating enable, border pixel 2, move position mou
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="dialog"] floating enable
 
-# ---------- Barra ----------
+# ---------- Bar ----------
 bar {
     status_command py3status
     font pango:JetBrainsMono Nerd Font 12

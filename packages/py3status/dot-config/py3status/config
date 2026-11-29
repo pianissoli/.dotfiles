@@ -1,4 +1,4 @@
-# ~/.config/py3status/config — sintaxe do i3status + extensões do py3status
+# ~/.config/py3status/config — i3status syntax + py3status extensions
 # Docs: https://py3status.readthedocs.io
 
 general {
@@ -47,13 +47,13 @@ cpu_usage {
     format = "󰻠 %usage"
 }
 
-# Clique esquerdo: popup | direito: mudo | roda: +/- 5%  (módulo em modules/)
+# Left click: popup | right: mute | wheel: +/- 5%  (module in modules/)
 audio_volume {
     format = "󰕾 {percentage}%"
-    format_muted = "󰝟 mudo"
+    format_muted = "󰝟 muted"
 }
 
-# Clique esquerdo: popup | roda: +/- 5%  (módulo em modules/)
+# Left click: popup | wheel: +/- 5%  (module in modules/)
 screen_brightness {
     format = "󰃠 {level}%"
 }

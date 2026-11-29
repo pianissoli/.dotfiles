@@ -1,18 +1,18 @@
 """
-Volume da saída padrão (PipeWire/PulseAudio via pactl), sem dependências.
+Default output volume (PipeWire/PulseAudio via pactl), no dependencies.
 
 Configuration parameters:
-    cache_timeout: intervalo de atualização em segundos (default 5)
-    format: formato com volume (default '♪ {percentage}%')
-    format_muted: formato quando mudo (default '♪ mudo')
-    script: script de controle; recebe up/down/mute/popup (default 'volume')
+    cache_timeout: refresh interval in seconds (default 5)
+    format: format with volume (default '♪ {percentage}%')
+    format_muted: format when muted (default '♪ muted')
+    script: control script; receives up/down/mute/popup (default 'volume')
 
 Format placeholders:
-    {percentage} volume em porcentagem
+    {percentage} volume in percent
 
-Cliques: esquerdo abre o popup, direito alterna mudo, roda ajusta.
-Os cliques são tratados aqui (e não no on_click da config) para não
-dependerem do estado de erro do módulo no py3status.
+Clicks: left opens the popup, right toggles mute, wheel adjusts.
+Clicks are handled here (not in the config on_click) so they do not
+depend on the module error state in py3status.
 """
 
 import subprocess
@@ -21,7 +21,7 @@ import subprocess
 class Py3status:
     cache_timeout = 5
     format = "♪ {percentage}%"
-    format_muted = "♪ mudo"
+    format_muted = "♪ muted"
     script = "volume"
 
     def _pactl(self, *args):
@@ -35,7 +35,7 @@ class Py3status:
             pct = int(vol.split("/")[1].strip().rstrip("%"))
             muted = "yes" in self._pactl("get-sink-mute", "@DEFAULT_SINK@")
         except Exception:
-            # sem servidor de áudio ainda (ex.: logo após o login): tenta de novo
+            # no audio server yet (e.g. right after login): try again
             return {"full_text": "", "cached_until": self.py3.time_in(2)}
 
         if muted:
@@ -50,7 +50,7 @@ class Py3status:
         }
 
     def _run(self, action):
-        # desanexado: o popup fica aberto sem travar a barra
+        # detached: the popup stays open without blocking the bar
         subprocess.Popen(
             [self.script, action],
             start_new_session=True,

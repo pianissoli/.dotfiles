@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Renderiza wallpaper/art.txt em PNG com as cores do tema (Catppuccin Mocha).
+"""Renders wallpaper/art.txt to PNG with the theme colors (Catppuccin Mocha).
 
-Uso: python3 render.py [largura altura]   (padrão 1920 1080)
-Saída: packages/wallpaper/dot-config/wallpaper
+Usage: python3 render.py [width height]   (default 1920 1080)
+Output: packages/wallpaper/dot-config/wallpaper
 """
 import sys
 from pathlib import Path
@@ -24,7 +24,7 @@ COLORS = {
     "*": "#f9e2af",  # estrelas
     ".": "#6c7086",  # estrelas fracas
     "/": "#89b4fa", "\\": "#89b4fa",  # montanhas
-    "_": "#585b70",  # chão
+    "_": "#585b70",  # floor
     "[": "#a6e3a1", "]": "#a6e3a1", "~": "#a6e3a1", "$": "#a6e3a1",  # prompt
 }
 DEFAULT = "#cdd6f4"
@@ -59,8 +59,8 @@ def main():
     ctx.paint()
 
     layout = PangoCairo.create_layout(ctx)
-    layout.set_line_spacing(0.85)  # linhas mais juntas: encostas contínuas
-    # fonte dimensionada para a arte ocupar ~70% da largura
+    layout.set_line_spacing(0.85)  # tighter lines: continuous slopes
+    # font sized so the art fills ~70% of the width
     size = 8.0
     while True:
         layout.set_font_description(Pango.FontDescription(f"{FONT} {size + 0.5}"))
@@ -78,7 +78,7 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     surface.write_to_png(str(OUT))
-    print(f"{OUT}  ({w}x{h}, fonte {size}pt)")
+    print(f"{OUT}  ({w}x{h}, font {size}pt)")
 
 
 if __name__ == "__main__":

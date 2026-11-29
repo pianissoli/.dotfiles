@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # volume up|down|mute|micmute|popup
-# Ajusta o volume do PipeWire, mostra OSD no dunst e atualiza a barra.
+# Adjusts PipeWire volume, shows an OSD in dunst and updates the bar.
 STEP=5
 SINK=@DEFAULT_SINK@
 
@@ -16,18 +16,18 @@ notify() {
     elif (( vol < 67 )); then icon=audio-volume-medium-symbolic
     else icon=audio-volume-high-symbolic; fi
     notify-send -a volume -u low -i "$icon" -h string:x-dunst-stack-tag:volume \
-        -h int:value:"$vol" "Volume" "$(is_muted && echo mudo || echo "$vol%")"
+        -h int:value:"$vol" "Volume" "$(is_muted && echo muted || echo "$vol%")"
 }
 
 popup() {
-    # Fecha o popup se já estiver aberto (clicar de novo = toggle)
+    # Close the popup if already open (clicking again = toggle)
     pkill -f 'yad --title=Volume' && exit 0
     local rc
     yad --title=Volume --class=YadPopup --mouse --undecorated --on-top \
         --close-on-unfocus --skip-taskbar --width=260 \
         --scale --min-value=0 --max-value=150 --step=1 --value="$(get_vol)" \
         --mark="100%":100 --print-partial \
-        --button="Mudo:2" --button="Mixer:3" --button="OK:0" |
+        --button="Mute:2" --button="Mixer:3" --button="OK:0" |
     while read -r v; do
         pactl set-sink-volume "$SINK" "${v%.*}%"; refresh
     done
@@ -44,7 +44,7 @@ case $1 in
     down)    pactl set-sink-volume "$SINK" -${STEP}%; notify ;;
     mute)    pactl set-sink-mute "$SINK" toggle; notify ;;
     micmute) pactl set-source-mute @DEFAULT_SOURCE@ toggle
-             pactl get-source-mute @DEFAULT_SOURCE@ | grep -q yes && m="Microfone mudo" || m="Microfone ativo"
+             pactl get-source-mute @DEFAULT_SOURCE@ | grep -q yes && m="Microphone muted" || m="Microphone active"
              notify-send -a volume -u low -i audio-input-microphone-symbolic -h string:x-dunst-stack-tag:mic "$m" ;;
     popup)   popup ;;
     *)       echo "uso: volume up|down|mute|micmute|popup" >&2; exit 1 ;;

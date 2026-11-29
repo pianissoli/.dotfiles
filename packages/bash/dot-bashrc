@@ -2,7 +2,7 @@
 # ~/.bashrc
 #
 
-# PATH antes da guarda para valer também em shells não interativos
+# PATH before the guard so it also applies to non-interactive shells
 export PATH="$HOME/.local/bin:$PATH"
 
 # If not running interactively, don't do anything
@@ -13,13 +13,13 @@ alias grep='grep --color=auto'
 PS1='[\W]\$ '
 export EDITOR=/usr/bin/vim
 
-# Histórico: grande, sem duplicatas, compartilhado entre terminais
+# History: large, no duplicates, shared between terminals
 HISTSIZE=50000
 HISTFILESIZE=100000
-HISTCONTROL=ignoreboth:erasedups   # ignora duplicatas e comandos iniciados com espaço
+HISTCONTROL=ignoreboth:erasedups   # ignore duplicates and commands starting with a space
 HISTTIMEFORMAT='%F %T  '
-shopt -s histappend                # acrescenta ao arquivo em vez de sobrescrever
+shopt -s histappend                # append to the file instead of overwriting
 PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
-# Configurações locais e segredos (fora do git)
+# Local settings and secrets (outside git)
 [[ -f ~/.bashrc.local ]] && . ~/.bashrc.local

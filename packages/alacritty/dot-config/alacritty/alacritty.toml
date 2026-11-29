@@ -1,5 +1,5 @@
 [window]
-opacity = 0.8   # só o fundo; o texto fica opaco (precisa do picom)
+opacity = 0.8   # background only; text stays opaque (needs picom)
 
 [font]
 normal = { family = "JetBrainsMono Nerd Font" }
