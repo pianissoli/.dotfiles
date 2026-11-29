@@ -160,6 +160,7 @@ for_window [window_role="dialog"] floating enable
 # ---------- Barra ----------
 bar {
     status_command py3status
+    font pango:JetBrainsMono Nerd Font 12
     position top
     colors {
         background #1e1e2e
