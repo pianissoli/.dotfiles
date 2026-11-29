@@ -37,6 +37,8 @@ picom
 feh
 dunst
 libnotify
+gnome-keyring
+seahorse
 maim
 xclip
 brightnessctl

@@ -15,7 +15,7 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES_DIR="$DOTFILES/packages"
 LOCALES=("en_US.UTF-8 UTF-8" "pt_BR.UTF-8 UTF-8")
 SERVICES=(NetworkManager bluetooth docker)
-STEPS=(locale yay packages services groups flatpak stow)
+STEPS=(locale yay packages services groups flatpak keyring stow)
 
 log()  { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 info() { printf '    %s\n' "$*"; }
@@ -84,6 +84,40 @@ step_flatpak() {
     else
         info "flatpak não instalado, pulando"
     fi
+}
+
+step_keyring() {
+    log "gnome-keyring destravado no login (PAM)"
+    [[ -e /usr/lib/security/pam_gnome_keyring.so ]] || { info "gnome-keyring não instalado"; return 1; }
+
+    local pam=/etc/pam.d/login tmp
+    if grep -q pam_gnome_keyring "$pam"; then
+        info "PAM já configurado"
+    else
+        tmp=$(mktemp)
+        # auth: no fim da seção auth | session: no fim do arquivo (auto_start)
+        sed '/^auth[[:space:]]\+include[[:space:]]\+system-local-login/a auth       optional     pam_gnome_keyring.so' "$pam" > "$tmp"
+        echo 'session    optional     pam_gnome_keyring.so auto_start' >> "$tmp"
+        # só aplica se as duas linhas entraram e o resto do arquivo ficou intacto
+        if [[ $(grep -c pam_gnome_keyring "$tmp") -eq 2 ]] &&
+           diff <(grep -v pam_gnome_keyring "$tmp") "$pam" >/dev/null; then
+            sudo cp -a "$pam" "$pam.bak"
+            sudo install -m 644 "$tmp" "$pam"
+            info "PAM atualizado (original em $pam.bak)"
+        else
+            info "edição do PAM não validou; nada foi alterado"; rm -f "$tmp"; return 1
+        fi
+        rm -f "$tmp"
+    fi
+
+    # troca de senha do usuário também atualiza a senha do chaveiro
+    if ! grep -q pam_gnome_keyring /etc/pam.d/passwd; then
+        echo 'password   optional     pam_gnome_keyring.so' | sudo tee -a /etc/pam.d/passwd >/dev/null
+        info "/etc/pam.d/passwd atualizado"
+    fi
+
+    systemctl --user enable gnome-keyring-daemon.socket 2>/dev/null || true
+    info "faça logout e login no TTY para criar/destravar o chaveiro"
 }
 
 step_stow() {

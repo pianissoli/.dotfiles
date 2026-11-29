@@ -21,6 +21,7 @@ repetido sem efeito colateral. Etapas, na ordem:
 | `services` | Habilita NetworkManager, bluetooth e docker                      |
 | `groups`   | Adiciona o usuário ao grupo `docker`                             |
 | `flatpak`  | Adiciona o repositório Flathub                                   |
+| `keyring`  | Configura o PAM para destravar o gnome-keyring no login          |
 | `stow`     | Cria os links na home; arquivos em conflito vão para `~/.dotfiles-backup/` |
 
 Para rodar só algumas: `./setup.sh stow` ou `./setup.sh services groups`.
